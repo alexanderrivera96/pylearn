@@ -1,11 +1,81 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}{{ chapter_slug }}{% endblock %}
+{% block title %}{{ chapter_slug }}<script>
+  // On page load, fetch progress and lock/unlock exercise cards
+  document.addEventListener("DOMContentLoaded", async () => {
+    try {
+      const resp = await fetch(`/progress/api/{{ chapter_slug }}/`);
+      if (!resp.ok) return;
+      const data = await resp.json();
+      const completed = data.completed || [];
+      const unlocked  = data.unlocked  || ["easy"];
+
+      document.querySelectorAll(".exercise-card").forEach((card) => {
+        const exId = card.dataset.exerciseId;
+        // Mark already-completed
+        if (completed.includes(exId)) {
+          const statusEl = document.getElementById(`status-${exId}`);
+          if (statusEl) statusEl.textContent = "✅";
+        }
+        // Lock exercises whose tier is not unlocked
+        const difficulty = card.querySelector(".badge")?.textContent?.trim()?.toLowerCase();
+        if (difficulty && !unlocked.includes(difficulty)) {
+          card.style.opacity = "0.45";
+          card.querySelector(".run-exercise-btn")?.setAttribute("disabled", "true");
+          const lockBadge = document.createElement("span");
+          lockBadge.className = "badge";
+          lockBadge.style.background = "rgba(255,255,255,0.07)";
+          lockBadge.style.color = "var(--color-text-muted)";
+          lockBadge.textContent = "🔒 Complete easier exercises first";
+          card.querySelector(".exercise-header")?.appendChild(lockBadge);
+        }
+      });
+    } catch (e) {
+      // Progress API unavailable — skip silently
+    }
+  });
+</script>
+{% endblock %}
 
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'css/lesson.css' %}">
 <link rel="stylesheet" href="{% static 'css/terminal.css' %}">
+<script>
+  // On page load, fetch progress and lock/unlock exercise cards
+  document.addEventListener("DOMContentLoaded", async () => {
+    try {
+      const resp = await fetch(`/progress/api/{{ chapter_slug }}/`);
+      if (!resp.ok) return;
+      const data = await resp.json();
+      const completed = data.completed || [];
+      const unlocked  = data.unlocked  || ["easy"];
+
+      document.querySelectorAll(".exercise-card").forEach((card) => {
+        const exId = card.dataset.exerciseId;
+        // Mark already-completed
+        if (completed.includes(exId)) {
+          const statusEl = document.getElementById(`status-${exId}`);
+          if (statusEl) statusEl.textContent = "✅";
+        }
+        // Lock exercises whose tier is not unlocked
+        const difficulty = card.querySelector(".badge")?.textContent?.trim()?.toLowerCase();
+        if (difficulty && !unlocked.includes(difficulty)) {
+          card.style.opacity = "0.45";
+          card.querySelector(".run-exercise-btn")?.setAttribute("disabled", "true");
+          const lockBadge = document.createElement("span");
+          lockBadge.className = "badge";
+          lockBadge.style.background = "rgba(255,255,255,0.07)";
+          lockBadge.style.color = "var(--color-text-muted)";
+          lockBadge.textContent = "🔒 Complete easier exercises first";
+          card.querySelector(".exercise-header")?.appendChild(lockBadge);
+        }
+      });
+    } catch (e) {
+      // Progress API unavailable — skip silently
+    }
+  });
+</script>
 {% endblock %}
 
 {% block content %}
@@ -89,6 +159,41 @@
 
   </aside>
 </div>
+<script>
+  // On page load, fetch progress and lock/unlock exercise cards
+  document.addEventListener("DOMContentLoaded", async () => {
+    try {
+      const resp = await fetch(`/progress/api/{{ chapter_slug }}/`);
+      if (!resp.ok) return;
+      const data = await resp.json();
+      const completed = data.completed || [];
+      const unlocked  = data.unlocked  || ["easy"];
+
+      document.querySelectorAll(".exercise-card").forEach((card) => {
+        const exId = card.dataset.exerciseId;
+        // Mark already-completed
+        if (completed.includes(exId)) {
+          const statusEl = document.getElementById(`status-${exId}`);
+          if (statusEl) statusEl.textContent = "✅";
+        }
+        // Lock exercises whose tier is not unlocked
+        const difficulty = card.querySelector(".badge")?.textContent?.trim()?.toLowerCase();
+        if (difficulty && !unlocked.includes(difficulty)) {
+          card.style.opacity = "0.45";
+          card.querySelector(".run-exercise-btn")?.setAttribute("disabled", "true");
+          const lockBadge = document.createElement("span");
+          lockBadge.className = "badge";
+          lockBadge.style.background = "rgba(255,255,255,0.07)";
+          lockBadge.style.color = "var(--color-text-muted)";
+          lockBadge.textContent = "🔒 Complete easier exercises first";
+          card.querySelector(".exercise-header")?.appendChild(lockBadge);
+        }
+      });
+    } catch (e) {
+      // Progress API unavailable — skip silently
+    }
+  });
+</script>
 {% endblock %}
 
 {% block extra_scripts %}
@@ -98,4 +203,39 @@
   window.CHAPTER_SLUG = "{{ chapter_slug }}";
 </script>
 <script src="{% static 'js/exercises.js' %}"></script>
+<script>
+  // On page load, fetch progress and lock/unlock exercise cards
+  document.addEventListener("DOMContentLoaded", async () => {
+    try {
+      const resp = await fetch(`/progress/api/{{ chapter_slug }}/`);
+      if (!resp.ok) return;
+      const data = await resp.json();
+      const completed = data.completed || [];
+      const unlocked  = data.unlocked  || ["easy"];
+
+      document.querySelectorAll(".exercise-card").forEach((card) => {
+        const exId = card.dataset.exerciseId;
+        // Mark already-completed
+        if (completed.includes(exId)) {
+          const statusEl = document.getElementById(`status-${exId}`);
+          if (statusEl) statusEl.textContent = "✅";
+        }
+        // Lock exercises whose tier is not unlocked
+        const difficulty = card.querySelector(".badge")?.textContent?.trim()?.toLowerCase();
+        if (difficulty && !unlocked.includes(difficulty)) {
+          card.style.opacity = "0.45";
+          card.querySelector(".run-exercise-btn")?.setAttribute("disabled", "true");
+          const lockBadge = document.createElement("span");
+          lockBadge.className = "badge";
+          lockBadge.style.background = "rgba(255,255,255,0.07)";
+          lockBadge.style.color = "var(--color-text-muted)";
+          lockBadge.textContent = "🔒 Complete easier exercises first";
+          card.querySelector(".exercise-header")?.appendChild(lockBadge);
+        }
+      });
+    } catch (e) {
+      // Progress API unavailable — skip silently
+    }
+  });
+</script>
 {% endblock %}

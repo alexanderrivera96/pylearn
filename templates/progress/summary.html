@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}My Progress{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+  <h1>📊 My Progress</h1>
+  <p class="text-muted">Track which exercises you've completed and what's been unlocked.</p>
+</div>
+
+{% if not progress %}
+  <div class="card">
+    <p class="text-muted">No progress yet — head to <a href="/lessons/">Lessons</a> to get started!</p>
+  </div>
+{% else %}
+  {% for chapter_slug, chapter_data in progress.items %}
+  <div class="card mb-3">
+    <h2 class="mb-2">{{ chapter_slug }}</h2>
+
+    <div class="progress-row">
+      <span class="text-muted">Completed exercises:</span>
+      <div class="completed-list">
+        {% for ex_id in chapter_data.completed %}
+          <span class="badge badge-easy">✅ {{ ex_id }}</span>
+        {% empty %}
+          <span class="text-muted">None yet</span>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="progress-row mt-2">
+      <span class="text-muted">Unlocked tiers:</span>
+      <div class="unlocked-list">
+        {% for tier in chapter_data.unlocked %}
+          <span class="badge
+            {% if tier == 'easy' %}badge-easy
+            {% elif tier == 'medium' %}badge-medium
+            {% else %}badge-hard{% endif %}">
+            {{ tier }}
+          </span>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="mt-2">
+      <a href="/lessons/{{ chapter_slug }}/" class="btn btn-secondary">→ Continue</a>
+    </div>
+  </div>
+  {% endfor %}
+{% endif %}
+{% endblock %}
