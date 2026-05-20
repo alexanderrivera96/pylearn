@@ -1,0 +1,48 @@
+{
+  "id": "easy_01",
+  "chapter": "11-classes-and-objects",
+  "difficulty": "easy",
+  "title": "Define a Simple Class",
+  "prompt": "Define a class called `Car` with an `__init__` method that accepts `make`, `model`, and `year` as parameters and stores them as instance attributes. Then create an instance called `my_car` with make `'Toyota'`, model `'Corolla'`, and year `2022`.",
+  "starter_code": "# Define your Car class here\n\n\n# Create an instance called my_car\n",
+  "solution": "class Car:\n    def __init__(self, make, model, year):\n        self.make = make\n        self.model = model\n        self.year = year\n\nmy_car = Car('Toyota', 'Corolla', 2022)\n",
+  "test_cases": [
+    {
+      "id": "tc_01",
+      "description": "Car class exists",
+      "test_code": "assert 'Car' in dir(), 'Car class is not defined'",
+      "expected": true
+    },
+    {
+      "id": "tc_02",
+      "description": "my_car is an instance of Car",
+      "test_code": "assert isinstance(my_car, Car), 'my_car is not an instance of Car'",
+      "expected": true
+    },
+    {
+      "id": "tc_03",
+      "description": "my_car.make equals 'Toyota'",
+      "test_code": "assert my_car.make == 'Toyota', f\"Expected 'Toyota', got '{my_car.make}'\"",
+      "expected": true
+    },
+    {
+      "id": "tc_04",
+      "description": "my_car.model equals 'Corolla'",
+      "test_code": "assert my_car.model == 'Corolla', f\"Expected 'Corolla', got '{my_car.model}'\"",
+      "expected": true
+    },
+    {
+      "id": "tc_05",
+      "description": "my_car.year equals 2022",
+      "test_code": "assert my_car.year == 2022, f\"Expected 2022, got '{my_car.year}'\"",
+      "expected": true
+    }
+  ],
+  "hints": [
+    "Remember: class names use PascalCase (e.g. `Car`, not `car`)",
+    "`__init__` always takes `self` as its first parameter",
+    "Use `self.make = make` inside `__init__` to store each attribute",
+    "To create an instance: `my_car = Car('Toyota', 'Corolla', 2022)`"
+  ],
+  "xp": 10
+}
