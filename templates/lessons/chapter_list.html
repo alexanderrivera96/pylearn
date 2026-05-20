@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Lessons{% endblock %}
+
+{% block content %}
+<div class="page-header mb-4">
+  <h1>📚 Python Lessons</h1>
+  <p class="text-muted">Work through each chapter in order. Each lesson comes with exercises and an interactive Python terminal.</p>
+</div>
+
+<div class="chapter-grid">
+  {% for chapter in chapters %}
+  <a href="{% url 'lessons:chapter_detail' chapter.slug %}" class="chapter-card card">
+    <div class="chapter-number text-muted">Chapter {{ forloop.counter }}</div>
+    <h2 class="chapter-title">{{ chapter.title }}</h2>
+    <div class="chapter-meta">
+      <span class="text-accent">→ Start lesson</span>
+    </div>
+  </a>
+  {% empty %}
+  <p class="text-muted">No chapters found. Add chapters to <code>content/chapters/</code>.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ chapter_slug }}{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/lesson.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="lesson-layout">
+
+  <!-- Lesson Content -->
+  <article class="lesson-content">
+    <div class="markdown-body">
+      {{ content_html|safe }}
+    </div>
+
+    <!-- Chapter Navigation -->
+    <nav class="chapter-nav mt-4">
+      {% if prev_chapter %}
+      <a href="{% url 'lessons:chapter_detail' prev_chapter.slug %}" class="btn btn-secondary">
+        ← {{ prev_chapter.title }}
+      </a>
+      {% else %}
+      <span></span>
+      {% endif %}
+      {% if next_chapter %}
+      <a href="{% url 'lessons:chapter_detail' next_chapter.slug %}" class="btn btn-primary">
+        {{ next_chapter.title }} →
+      </a>
+      {% endif %}
+    </nav>
+  </article>
+
+  <!-- Sidebar: Terminal + Exercises -->
+  <aside class="lesson-sidebar">
+
+    <!-- Pyodide Terminal -->
+    {% include "terminal/_terminal.html" %}
+
+    <!-- Exercises -->
+    {% if exercises %}
+    <div class="exercises-section card mt-3" id="exercises">
+      <h3>🧩 Exercises</h3>
+      <p class="text-muted mb-2">Complete the exercises below. Your code runs live in the browser.</p>
+
+      {% for exercise in exercises %}
+      <div class="exercise-card" id="exercise-{{ exercise.id }}" data-exercise-id="{{ exercise.id }}">
+        <div class="exercise-header">
+          <span class="badge badge-{{ exercise.difficulty }}">{{ exercise.difficulty }}</span>
+          <span class="exercise-title">{{ exercise.title }}</span>
+          <span class="exercise-status" id="status-{{ exercise.id }}"></span>
+        </div>
+        <p class="exercise-prompt">{{ exercise.prompt }}</p>
+
+        <textarea
+          class="exercise-code"
+          id="code-{{ exercise.id }}"
+          rows="8"
+          spellcheck="false"
+        >{{ exercise.starter_code }}</textarea>
+
+        <div class="exercise-actions">
+          <button
+            class="btn btn-primary run-exercise-btn"
+            data-exercise-id="{{ exercise.id }}"
+            data-test-cases="{{ exercise.test_cases|escapejs }}"
+          >▶ Run Tests</button>
+          {% if exercise.hints %}
+          <button class="btn btn-secondary hint-btn" data-exercise-id="{{ exercise.id }}">💡 Hint</button>
+          {% endif %}
+        </div>
+
+        <div class="hints-panel" id="hints-{{ exercise.id }}" style="display:none;">
+          <ul>
+            {% for hint in exercise.hints %}
+            <li>{{ hint }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <div class="test-results" id="results-{{ exercise.id }}"></div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+  </aside>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  // Pass exercise data to the exercise runner
+  window.EXERCISES = {{ exercises|safe }};
+  window.CHAPTER_SLUG = "{{ chapter_slug }}";
+</script>
+<script src="{% static 'js/exercises.js' %}"></script>
+{% endblock %}

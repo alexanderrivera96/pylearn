@@ -1,0 +1,143 @@
+/* =========================================
+   PyLearn — Lesson Page Styles
+   ========================================= */
+
+/* --- Two-column layout --- */
+.lesson-layout {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (max-width: 1024px) {
+  .lesson-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- Markdown Body --- */
+.markdown-body { max-width: 72ch; }
+.markdown-body h1 { border-bottom: 2px solid var(--color-border); padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+.markdown-body h2 { border-bottom: 1px solid var(--color-border); padding-bottom: 0.35rem; }
+.markdown-body hr  { border: none; border-top: 1px solid var(--color-border); margin: 2rem 0; }
+.markdown-body ul,
+.markdown-body ol  { padding-left: 1.5rem; margin-bottom: 1rem; }
+.markdown-body li  { margin-bottom: 0.35rem; }
+
+/* --- Sidebar --- */
+.lesson-sidebar { position: sticky; top: 80px; }
+
+/* --- Chapter Nav --- */
+.chapter-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+/* --- Exercise Cards --- */
+.exercises-section h3 { margin-bottom: 0.5rem; }
+
+.exercise-card {
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.exercise-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.exercise-title { font-weight: 600; font-size: 0.95rem; }
+
+.exercise-prompt {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0.75rem;
+  line-height: 1.55;
+}
+
+.exercise-code {
+  width: 100%;
+  background: var(--color-bg);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  resize: vertical;
+  outline: none;
+}
+
+.exercise-code:focus { border-color: var(--color-accent); }
+
+.exercise-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+/* --- Hints --- */
+.hints-panel {
+  margin-top: 0.75rem;
+  background: rgba(79,156,249,0.07);
+  border: 1px solid rgba(79,156,249,0.2);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  font-size: 0.88rem;
+}
+
+.hints-panel ul { padding-left: 1.25rem; }
+.hints-panel li { margin-bottom: 0.3rem; color: var(--color-text-muted); }
+
+/* --- Test Results --- */
+.test-results { margin-top: 0.75rem; }
+
+.test-case {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.test-case:last-child { border-bottom: none; }
+.test-case .icon { font-size: 1rem; }
+.test-case.pass .description { color: var(--color-green); }
+.test-case.fail .description { color: var(--color-red); }
+
+.exercise-status { margin-left: auto; font-size: 1rem; }
+
+/* --- Chapter Grid (list page) --- */
+.chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.chapter-card {
+  display: block;
+  text-decoration: none;
+  color: var(--color-text);
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.chapter-card:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-2px);
+}
+
+.chapter-number { font-size: 0.8rem; margin-bottom: 0.25rem; }
+.chapter-title { font-size: 1.05rem; margin-bottom: 0.5rem; }
+.chapter-meta { font-size: 0.85rem; }
