@@ -1,0 +1,55 @@
+{% load static %}
+<!-- ============================================================
+     PyLearn — Pyodide REPL Terminal
+     Loaded via {% include "terminal/_terminal.html" %}
+     ============================================================ -->
+
+<div class="terminal-widget card" id="pylearn-terminal">
+
+  <div class="terminal-header">
+    <span class="terminal-dots">
+      <span class="dot dot-red"></span>
+      <span class="dot dot-yellow"></span>
+      <span class="dot dot-green"></span>
+    </span>
+    <span class="terminal-title">Python Terminal</span>
+    <span class="terminal-status" id="terminal-status">
+      <span class="status-dot loading"></span>
+      <span class="status-text">Loading Pyodide…</span>
+    </span>
+  </div>
+
+  <!-- Output area -->
+  <div class="terminal-output" id="terminal-output" aria-live="polite">
+    <div class="terminal-line welcome">
+      Python (Pyodide) — type code below and press Run ▶
+    </div>
+  </div>
+
+  <!-- Input area -->
+  <div class="terminal-input-area">
+    <textarea
+      id="terminal-input"
+      class="terminal-input"
+      rows="4"
+      placeholder="# Write Python here…"
+      spellcheck="false"
+      disabled
+    ></textarea>
+  </div>
+
+  <div class="terminal-controls">
+    <button id="terminal-run-btn" class="btn btn-primary" disabled>
+      ▶ Run
+    </button>
+    <button id="terminal-clear-btn" class="btn btn-secondary">
+      🗑 Clear
+    </button>
+    <span class="terminal-hint text-muted">Shift+Enter to run</span>
+  </div>
+
+</div>
+
+<!-- Pyodide loaded from CDN — no npm/build step needed -->
+<script src="https://cdn.jsdelivr.net/pyodide/v0.25.1/full/pyodide.js"></script>
+<script src="{% static 'js/terminal.js' %}"></script>
