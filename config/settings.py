@@ -127,3 +127,23 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 # Content directory
 CONTENT_DIR = BASE_DIR / 'content'
+
+# ── Deployment Settings ───────────────────────────────────────────────────────
+import os
+
+# Allow override via environment variable (set in Cloudflare / GitHub Actions)
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', SECRET_KEY)
+DEBUG = os.environ.get('DJANGO_DEBUG', 'True') == 'True'
+
+ALLOWED_HOSTS = os.environ.get(
+    'DJANGO_ALLOWED_HOSTS',
+    'localhost,127.0.0.1'
+).split(',')
+
+# WhiteNoise for serving static files without a CDN
+MIDDLEWARE.insert(1, 'whitenoise.middleware.WhiteNoiseMiddleware')
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+
+# Session engine (file-based for Cloudflare Pages compatibility)
+SESSION_ENGINE = 'django.contrib.sessions.backends.signed_cookies'
+SESSION_COOKIE_HTTPONLY = True
